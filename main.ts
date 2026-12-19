@@ -21,8 +21,11 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const GAME_TITLE = 'Srikandi Skies';
+const GAME_TAGLINE = 'Terbang di atas kepulauan, kumpulkan lentera, hindari badai.';
 
 mkdirSync(out, { recursive: true });
+console.log(`${GAME_TITLE} — ${GAME_TAGLINE} Menulis dossier ke ${out}`);
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
