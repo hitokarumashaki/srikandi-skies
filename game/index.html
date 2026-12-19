@@ -2,17 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Srikandi Skies — Archipelago Flight</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #7ec8f7; }
   #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
   #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .touch-btn { position: fixed; z-index: 10; display: none; border: 2px solid rgba(255,255,255,.85);
+    background: rgba(10,40,70,.5); color: #fff; border-radius: 16px; padding: 13px 15px;
+    font: 700 15px system-ui, sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; }
+  .touch-btn:active { background: rgba(220,60,60,.75); }
+  #btn-thr-up { left: 12px; bottom: 150px; }
+  #btn-thr-down { left: 12px; bottom: 88px; }
+  #btn-boost { right: 12px; bottom: 150px; }
+  #btn-drop { right: 12px; bottom: 88px; }
+  #btn-restart { right: 12px; top: 86px; padding: 9px 11px; font-size: 13px; }
+  @media (pointer: coarse) { .touch-btn { display: block; } }
+  /* Short landscape phones: buttons sit in the side columns between the
+     sortie/chart panels above and the instrument bars below. */
+  @media (pointer: coarse) and (max-height: 540px) {
+    .touch-btn { padding: 10px 12px; font-size: 13px; }
+    #btn-thr-up { left: 64px; top: 206px; bottom: auto; }
+    #btn-thr-down { left: 64px; top: 254px; bottom: auto; }
+    #btn-boost { right: 64px; top: 206px; bottom: auto; }
+    #btn-drop { right: 64px; top: 254px; bottom: auto; }
+  }
 </style>
 </head>
 <body>
 <canvas id="game" aria-label="Srikandi Skies: fly the red and white plane through golden rings over tropical islands, collect coins, watch fuel, and land on the runway"></canvas>
 <p id="status" role="status" aria-live="polite"></p>
+<button class="touch-btn" id="btn-thr-up" aria-label="Throttle up">▲ Gas</button>
+<button class="touch-btn" id="btn-thr-down" aria-label="Throttle down">▼ Gas</button>
+<button class="touch-btn" id="btn-boost" aria-label="Boost">🚀 Boost</button>
+<button class="touch-btn" id="btn-drop" aria-label="Drop cargo">📦 Cargo</button>
+<button class="touch-btn" id="btn-restart" aria-label="Restart sortie">↻ Ulang</button>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
