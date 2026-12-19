@@ -22,7 +22,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const GAME_TITLE = 'Srikandi Skies';
-const GAME_TAGLINE = 'Terbang di atas kepulauan, kumpulkan lentera, hindari badai.';
+const GAME_TAGLINE = 'Senja di atas kepulauan: tembus ring emas, jatuhkan kargo, mendarat di Runway 09.';
 
 mkdirSync(out, { recursive: true });
 console.log(`${GAME_TITLE} — ${GAME_TAGLINE} Menulis dossier ke ${out}`);
